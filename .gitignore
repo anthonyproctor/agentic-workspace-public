@@ -1,0 +1,39 @@
+# Environment & secrets
+.env
+.env.local
+credentials.json
+token.json
+*.pickle
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# Vector DB (derived data, rebuild from source)
+**/vector_db/
+
+# Logs
+*.log
+logs/
+
+# Personal memory & state (never commit)
+.agents/agent-memory/
+documents/
+scratch/
+memorize-inbox.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# MCP credentials (use .mcp.example.json as template)
+.mcp.json

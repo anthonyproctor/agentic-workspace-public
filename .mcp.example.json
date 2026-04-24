@@ -1,0 +1,37 @@
+{
+  "_comment": "Copy to .mcp.json and fill in your own credentials. Each server is wrapped in the mcp-supervisor.sh script for crash recovery. Update absolute paths to match your workspace location.",
+  "mcpServers": {
+    "intelligence": {
+      "type": "stdio",
+      "command": "/ABSOLUTE/PATH/TO/agentic-workspace/scripts/mcp-supervisor.sh",
+      "args": [
+        "/ABSOLUTE/PATH/TO/agentic-workspace/execution/intelligence_mcp_server.py"
+      ],
+      "_description": "Your intelligence / research MCP server (market data, news, web research, etc.)"
+    },
+    "vector-memory": {
+      "type": "stdio",
+      "command": "/ABSOLUTE/PATH/TO/agentic-workspace/scripts/mcp-supervisor.sh",
+      "args": [
+        "/ABSOLUTE/PATH/TO/agentic-workspace/execution/vector_memory_mcp_server.py"
+      ],
+      "_description": "Semantic memory server (ChromaDB, pgvector, etc.). Used as fallback when file-based memory reading-order does not surface the right doc."
+    },
+    "gmail": {
+      "type": "stdio",
+      "command": "/ABSOLUTE/PATH/TO/agentic-workspace/scripts/mcp-supervisor.sh",
+      "args": [
+        "/ABSOLUTE/PATH/TO/agentic-workspace/execution/gmail_mcp_server.py"
+      ],
+      "_description": "Your email MCP (Gmail API wrapper). Expects ~/.tokens/gmail.json OAuth credentials."
+    },
+    "example-external-api": {
+      "type": "stdio",
+      "command": "/ABSOLUTE/PATH/TO/agentic-workspace/scripts/mcp-supervisor.sh",
+      "args": [
+        "/ABSOLUTE/PATH/TO/agentic-workspace/execution/example_api_mcp_server.py"
+      ],
+      "_description": "Pattern for wrapping any external API as an MCP tool. Credentials in environment or keychain."
+    }
+  }
+}
