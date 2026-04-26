@@ -150,29 +150,26 @@ Each feedback file includes a violation log. When I catch the model repeating a 
 
 ## Repository tour
 
-### `.claude/skills/`
-Slash-command prompts. Each file is a reusable workflow the user invokes by typing `/<name>`. Examples in this repo:
+### `examples/skills/`
+Slash-command prompts. Each file is a reusable workflow the user invokes by typing `/<name>`. Sanitized examples in this repo:
 
-- `premarket.md` - run morning market data and watchlist review
-- `post-market.md` - run end-of-day summary and journal entry
-- `trade-eval.md` - evaluate a single ticker against a ruleset
-- `week-plan.md` - synthesize the week's planned moves from memory
-- `memorize.md` - process the memorize-inbox into proper memory files
-- `start.md` - session-start context loader
+- `premarket.example.md` - bookend skill for morning market data and watchlist review
+- `post-market.example.md` - bookend skill for end-of-day attribution and learning-loop journal writes
 
-Skills in this repo are sanitized. Where the actual skill references specific accounts or personal data, the public version references placeholders.
+The pair illustrates the **bookend-skill pattern**: start-of-day prepares, end-of-day attributes outcomes and writes the compounding journal entries. Tickers, accounts, and broker references are all sanitized to placeholders.
 
-### `.claude/hooks/` (sample)
-Event-driven shell commands wired to Claude Code lifecycle events. Includes a sanitized `UserPromptSubmit` hook that runs memory-intent classification and writes to `memorize-inbox.md`.
+### `examples/hooks/`
+Event-driven shell commands wired to Claude Code lifecycle events.
+
+- `prompt_trigger_capture.py` - UserPromptSubmit hook implementing the **memorize-inbox pattern**: detects memory-intent phrases ("remember this", "from now on", "stop doing X") in user prompts and appends them to a deferred inbox for later promotion via `/memorize`. Zero LLM cost on the hot path. Separates memory capture from memory action.
+- `settings.example.json` - example `.claude/settings.json` showing how to wire SessionStart, SessionEnd, and UserPromptSubmit hooks together.
 
 ### `scripts/`
-Python utilities called by skills, hooks, or directly. Includes:
+Python utilities called by skills, hooks, or directly.
 
 - `memory_staleness_linter.py` - the staleness pattern, fully generic
-- `mcp-supervisor.sh` - the MCP supervisor wrapper
-- `check_mcp_health.py` - periodic MCP health checks
-- `workspace_health.py` - overall system self-diagnostic
-- `job_hunt.py` (example) - multi-source aggregation pipeline (USAJOBS, Greenhouse public boards, etc.)
+- `mcp-supervisor.sh` - the MCP supervisor wrapper for MCP crash recovery
+- `check_mcp_health.py` - periodic MCP server health checks
 
 All scripts with external API calls use placeholder credentials. Replace with your own to run.
 

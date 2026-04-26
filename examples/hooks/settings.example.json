@@ -1,0 +1,40 @@
+{
+  "_comment": "Example .claude/settings.json wiring up the agentic-workspace hook patterns. Copy to .claude/settings.json and adjust absolute paths to match your workspace.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /ABSOLUTE/PATH/TO/agentic-workspace/scripts/cleanup_mcp_processes.py 2>/dev/null || true",
+            "async": true,
+            "statusMessage": "Cleaning up stale MCP processes..."
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /ABSOLUTE/PATH/TO/agentic-workspace/scripts/session_end_hook.py 2>/dev/null || true",
+            "async": true,
+            "statusMessage": "Archiving session and refreshing staleness report..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /ABSOLUTE/PATH/TO/agentic-workspace/examples/hooks/prompt_trigger_capture.py 2>/dev/null || true",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}
